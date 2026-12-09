@@ -18,7 +18,7 @@ declare(strict_types=1);
 final class MM_OnepageCheckoutStylish_Block_Stylesheet extends Mage_Core_Block_Abstract
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var MM_OnepageCheckoutStylish_Helper_Data $helper */
         $helper = Mage::helper('onepagecheckoutstylish');
