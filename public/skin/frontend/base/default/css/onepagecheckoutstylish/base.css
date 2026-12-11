@@ -43,6 +43,14 @@
     background: transparent;
 }
 
+/* The engine clips every section to keep the corners of its loading overlay
+   inside the rounded card. With the flat steps of this module the fields reach
+   the edges of the section, so the focus ring of a field is cut away: nothing
+   of the module needs the clip, and the overlay keeps its own radius. */
+.onestep-checkout .onestep-section {
+    overflow: visible;
+}
+
 /* Design > One-Step Checkout Style > Hide the line under the step titles (on by
    default): the block adds this class to the body, and without it the engine's
    accent hairline under the heading stays */
@@ -54,6 +62,147 @@ body.onepagecheckoutstylish-no-title-lines .onestep-checkout .onestep-section-he
 .onestep-checkout #onestep-review .buttons-set,
 .onestep-checkout #onestep-review #review-buttons-container {
     padding-inline: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Shipping rates and payment methods: one card per option
+ *
+ * The row the engine already draws becomes the card: the rate of the shipping
+ * list and the method of the payment list. The radio moves to the right, the
+ * label takes the room, the chosen card takes the accent of the theme. The
+ * markup keeps its dt/dd structure: these rules only place the two parts.
+ * --------------------------------------------------------------------------- */
+
+/* Shipping: the carrier headings repeat the wording of the rates, so the list
+   reads as one column of cards */
+.onestep-checkout #checkout-shipping-method-load .sp-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.onestep-checkout #checkout-shipping-method-load .sp-methods > dt {
+    display: none;
+}
+
+.onestep-checkout #checkout-shipping-method-load .sp-methods > dd {
+    margin: 0;
+    padding: 0;
+}
+
+.onestep-checkout #checkout-shipping-method-load .sp-methods > dd > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The card. The template of the engine writes display: block inline on the
+   shipping row, so the flex layout has to win over it. */
+.onestep-checkout :is(
+    #checkout-shipping-method-load .sp-methods > dd > ul > li,
+    #checkout-payment-method-load > dt
+) {
+    display: flex !important;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.5rem;
+    /* The height of a field of the form, from the same knob of the theme */
+    min-height: calc(var(--size-field, 0.25rem) * 10);
+    padding: 1rem;
+    border: 1px solid var(--color-base-300, #928f8f);
+    border-radius: var(--radius-field, 0.375rem);
+    background-color: var(--color-base-100, #ffffff);
+    color: var(--color-base-content, #111827);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.375;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.onestep-checkout :is(
+    #checkout-shipping-method-load .sp-methods > dd > ul > li,
+    #checkout-payment-method-load > dt
+) > label {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    /* The card carries the whole padding of the row */
+    padding-block: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.onestep-checkout :is(
+    #checkout-shipping-method-load .sp-methods > dd > ul > li,
+    #checkout-payment-method-load > dt
+) input[type="radio"] {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+}
+
+.onestep-checkout :is(
+    #checkout-shipping-method-load .sp-methods > dd > ul > li,
+    #checkout-payment-method-load > dt
+):hover:not(:has(input[type="radio"]:checked)) {
+    border-color: var(--color-primary, #03916f);
+}
+
+.onestep-checkout :is(
+    #checkout-shipping-method-load .sp-methods > dd > ul > li,
+    #checkout-payment-method-load > dt
+):has(input[type="radio"]:checked) {
+    /* The same ring the fields take on focus */
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary), transparent 75%);
+}
+
+/* The chosen option reads a shade heavier than the others */
+.onestep-checkout :is(
+    #checkout-shipping-method-load .sp-methods > dd > ul > li,
+    #checkout-payment-method-load > dt
+):has(input[type="radio"]:checked) > label {
+    font-weight: 600;
+}
+
+/* Margins live with the list: the card itself carries none, so the spacing of
+   the two lists does not have to fight the specificity of the shared rule */
+.onestep-checkout #checkout-shipping-method-load .sp-methods > dd > ul > li {
+    margin: 0;
+}
+
+/* Payment: the cards of the list, spaced like the shipping ones. The dd of a
+   method holds its form and comes right under the card of the chosen method. */
+.onestep-checkout #checkout-payment-method-load {
+    margin: 0;
+    padding: 0;
+}
+
+.onestep-checkout #checkout-payment-method-load > dt {
+    margin: 0;
+}
+
+.onestep-checkout #checkout-payment-method-load > dt:not(:first-child) {
+    margin-block-start: 0.5rem;
+}
+
+.onestep-checkout #checkout-payment-method-load > dd {
+    margin: 0;
+    padding: 0;
+}
+
+/* The form of the engine is inline display: none while its method is not the
+   chosen one; only a form on the page brings the distance from the card */
+.onestep-checkout #checkout-payment-method-load > dd:has([id^="payment_form_"]:not([style*="display: none"]):not([style*="display:none"])) {
+    padding-block-start: 0.5rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -391,3 +540,4 @@ body.onepagecheckoutstylish-review-count-badge #checkout-review-table .onepagech
         height: 1em;
     }
 }
+
