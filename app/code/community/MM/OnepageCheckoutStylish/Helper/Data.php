@@ -37,7 +37,7 @@ final class MM_OnepageCheckoutStylish_Helper_Data extends Mage_Core_Helper_Abstr
      */
     public function getStyle(): string
     {
-        $style = (string) Mage::getStoreConfig(self::XML_PATH_STYLE);
+        $style = $this->getConfigString(self::XML_PATH_STYLE);
 
         return isset($this->getStyleModel()->getPresets()[$style])
             ? $style
@@ -63,7 +63,7 @@ final class MM_OnepageCheckoutStylish_Helper_Data extends Mage_Core_Helper_Abstr
 
     public function getStepMarker(): string
     {
-        $marker = (string) Mage::getStoreConfig(self::XML_PATH_STEP_MARKER);
+        $marker = $this->getConfigString(self::XML_PATH_STEP_MARKER);
 
         return $marker !== '' ? $marker : $this->getMarkerModel()->getDefaultMarker();
     }
@@ -86,7 +86,7 @@ final class MM_OnepageCheckoutStylish_Helper_Data extends Mage_Core_Helper_Abstr
 
     public function getLabelStyle(): string
     {
-        $labelStyle = (string) Mage::getStoreConfig(self::XML_PATH_LABEL_STYLE);
+        $labelStyle = $this->getConfigString(self::XML_PATH_LABEL_STYLE);
 
         return $labelStyle !== '' ? $labelStyle : $this->getLabelModel()->getDefaultLabelStyle();
     }
@@ -109,7 +109,7 @@ final class MM_OnepageCheckoutStylish_Helper_Data extends Mage_Core_Helper_Abstr
 
     public function getStreetLayout(): string
     {
-        $layout = (string) Mage::getStoreConfig(self::XML_PATH_STREET_LAYOUT);
+        $layout = $this->getConfigString(self::XML_PATH_STREET_LAYOUT);
 
         return $layout !== '' ? $layout : $this->getStreetModel()->getDefaultLayout();
     }
@@ -152,5 +152,12 @@ final class MM_OnepageCheckoutStylish_Helper_Data extends Mage_Core_Helper_Abstr
     public function areTitleLinesHidden(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_HIDE_TITLE_LINES);
+    }
+
+    private function getConfigString(string $path): string
+    {
+        $value = Mage::getStoreConfig($path);
+
+        return is_string($value) ? $value : '';
     }
 }

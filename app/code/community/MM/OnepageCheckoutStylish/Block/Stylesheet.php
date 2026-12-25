@@ -61,7 +61,7 @@ final class MM_OnepageCheckoutStylish_Block_Stylesheet extends Mage_Core_Block_A
             return;
         }
 
-        $head = $this->getLayout()->getBlock('head');
+        $head = $this->getLayout()?->getBlock('head');
         if ($head instanceof Mage_Page_Block_Html_Head) {
             $head->addCss($stylesheet);
         }
@@ -69,7 +69,7 @@ final class MM_OnepageCheckoutStylish_Block_Stylesheet extends Mage_Core_Block_A
 
     private function addScript(string $script): void
     {
-        $head = $this->getLayout()->getBlock('head');
+        $head = $this->getLayout()?->getBlock('head');
         if ($head instanceof Mage_Page_Block_Html_Head) {
             $head->addJs($script);
         }
@@ -81,7 +81,7 @@ final class MM_OnepageCheckoutStylish_Block_Stylesheet extends Mage_Core_Block_A
             return;
         }
 
-        $root = $this->getLayout()->getBlock('root');
+        $root = $this->getLayout()?->getBlock('root');
         if ($root instanceof Mage_Page_Block_Html) {
             $root->addBodyClass($className);
         }
