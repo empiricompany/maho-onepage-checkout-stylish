@@ -23,26 +23,13 @@
         here, with the engine's own renderer classes and the template of this module.
         "root" is the review info block, the one that holds the renderers.
 
-        ifconfig runs the actions only while the option is on: with it off the
-        engine keeps its template, and nothing of this module reaches the summary.
+        The block registers the renderers only while the module is enabled and the
+        option is on: with either off the engine keeps its template, and nothing of
+        this module reaches the summary.
     -->
     <checkout_onepage_review>
         <reference name="root">
-            <action method="addItemRender" ifconfig="design/onepagecheckoutstylish/product_images">
-                <type>default</type>
-                <block>checkout/cart_item_renderer</block>
-                <template>onepagecheckoutstylish/checkout/onepage/review/item.phtml</template>
-            </action>
-            <action method="addItemRender" ifconfig="design/onepagecheckoutstylish/product_images">
-                <type>grouped</type>
-                <block>checkout/cart_item_renderer_grouped</block>
-                <template>onepagecheckoutstylish/checkout/onepage/review/item.phtml</template>
-            </action>
-            <action method="addItemRender" ifconfig="design/onepagecheckoutstylish/product_images">
-                <type>configurable</type>
-                <block>checkout/cart_item_renderer_configurable</block>
-                <template>onepagecheckoutstylish/checkout/onepage/review/item.phtml</template>
-            </action>
+            <block type="onepagecheckoutstylish/review" name="onepagecheckoutstylish.review" />
         </reference>
     </checkout_onepage_review>
 </layout>
